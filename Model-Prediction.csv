@@ -1,8 +1,10 @@
-Date,Home,Away,PredictedHome,PredictedAway,PredictedHomeRF,PredictedAwayRF,JustELO.Home,JustELO.Away,Spread
-11/29/2026,TVB Stuttgart,SG Flensburg-Handewitt,30,32,31,32,30,33,-2
-11/29/2026,SC Magdeburg,ThSV Eisenach,35,27,34,26,32,27,7
-11/29/2026,MT Melsungen,Handball Club Hamburg,30,28,29,27,30,27,2.333333333
-11/30/2026,Füchse Berlin,TSV Hannover-Burgdorf,33,29,34,28,33,29,4.666666667
-12/4/2026,SG BBM Bietigheim,VfL Gummersbach,28,34,28,33,28,33,-5.333333333
-12/5/2026,THW Kiel,HBW Balingen-Weilstetten,33,27,33,26,30,27,5.333333333
-12/6/2026,TBV Lemgo Lippe,Bergischer HC,30,27,30,28,30,26,3
+"Date","Home","Away","PredictedHome","PredictedAway","PredictedHomeRF","PredictedAwayRF","JustELO.Home","JustELO.Away","Spread"
+2026-12-04,"SG BBM Bietigheim","VfL Gummersbach",28,34,28,35,28,33,-6
+2026-12-05,"THW Kiel","HBW Balingen-Weilstetten",34,27,34,26,30,27,6
+2026-12-05,"HC Erlangen","Füchse Berlin",29,34,28,32,30,33,-4
+2026-12-05,"SG Flensburg-Handewitt","MT Melsungen",33,29,31,27,34,31,3.66666666666667
+2026-12-06,"Handball Club Hamburg","ThSV Eisenach",30,28,28,26,27,28,1
+2026-12-06,"TSV Hannover-Burgdorf","HSG Wetzlar",31,28,29,27,29,26,2.66666666666667
+2026-12-06,"Rhein-Neckar Löwen","TVB Stuttgart",31,29,30,29,29,31,0.333333333333333
+2026-12-06,"FRISCH AUF! Göppingen","SC Magdeburg",28,34,27,32,28,33,-5.33333333333333
+2026-12-06,"TBV Lemgo Lippe","Bergischer HC",32,27,31,27,30,26,4.33333333333333
