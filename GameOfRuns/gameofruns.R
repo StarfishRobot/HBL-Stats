@@ -60,6 +60,8 @@ GameId<-PBP$gameID[1]
 HomeStreak<-0
 AwayStreak<-0
 PBP$Run<-0
+PBP$HomeStatus<-NA
+PBP$AwayStatus<-NA
 for(i in c(1:nrow(PBP))){
   cat("\r", paste0(replicate(i/nrow(PBP)*10, "="), ">", collapse=""))
   if(GameId!=PBP$gameID[i]){
@@ -71,10 +73,12 @@ for(i in c(1:nrow(PBP))){
     HomeStreak<-HomeStreak+1
     AwayStreak<-0
     PBP$Run[i]<-HomeStreak
+    PBP$HomeStatus[i]<-ifelse(PBP$homeScore[i]>PBP$awayScore[i], "In Lead", "Not in Lead")
   }else{
     HomeStreak<-0
     AwayStreak<-AwayStreak+1
     PBP$Run[i]<-AwayStreak
+    PBP$AwayStatus[i]<-ifelse(PBP$awayScore[i]>PBP$homeScore[i], "In Lead", "Not in Lead")
   }
   
 }
@@ -164,3 +168,11 @@ plot_ly()%>%
 PBP%>%select(teamName,season, Run)%>%
   group_by(season, teamName)%>%
   summarise(AvgRun=mean(Run))%>%arrange(teamName, season)%>%View()
+
+GoAheadRuns<-PBP%>%filter(HomeStatus=="In Lead" | AwayStatus=="In Lead")%>%
+  select(Run, Winner)%>%
+  filter(!is.na(Winner))%>%
+  mutate(Val=1)%>%
+  pivot_wider(names_from = Winner, values_from = Val, values_fn = sum)%>%
+  replace_na(list(Y=0, N=0, Tie=0))%>%
+  mutate(Rate=Y/(Y+N+Tie))
